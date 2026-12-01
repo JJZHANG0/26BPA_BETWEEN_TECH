@@ -1,0 +1,46 @@
+name: Publish BETWEEN
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'dist/**'
+      - 'tools/check_site.py'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check the site and model
+        run: |
+          python3 tools/check_site.py
+          for file in dist/app.js dist/components/*.js dist/lib/*.js; do
+            node --input-type=module --check < "$file"
+          done
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish site
+        id: publish
+        uses: actions/deploy-pages@v4

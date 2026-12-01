@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6f3">
+  <meta name="description" content="Explore BETWEEN, a concept emotional band that lets two people share a feeling through a quiet pulse of light.">
+  <title>BETWEEN — Feel closer, even in silence.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" as="image" href="assets/band-black.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="mark" viewBox="0 0 40 32"><g fill="none" stroke="currentColor" stroke-width="2.5"><ellipse cx="15" cy="16" rx="8" ry="13" transform="rotate(38 15 16)"/><ellipse cx="25" cy="16" rx="8" ry="13" transform="rotate(38 25 16)"/></g></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/><path d="M7 13c-1-5 0-9 3-10s6 3 7 8 1 9-2 10c-2 .5-5-2-6-5"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M19.7 11a8 8 0 1 0-1.9 6.4"/></symbol>
+  </defs></svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="nav wrap">
+      <a href="#top" class="brand" aria-label="BETWEEN home"><svg aria-hidden="true"><use href="#mark"/></svg>BETWEEN</a>
+      <nav id="sections" aria-label="Product sections"><a href="#design">Design</a><a href="#emotions">Light system</a><a href="#sensing">Sensing</a><a href="#editions">Editions</a></nav>
+      <a class="nav-cta" href="#demo">Try the demo</a><button class="menu-toggle" aria-expanded="false" aria-controls="sections" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-main wrap">
+        <div class="hero-copy">
+          <div class="eyebrow"><i class="signal-mark" aria-hidden="true"></i> BETWEEN EMOTIONAL BAND</div>
+          <h1 id="hero-title"><span class="sr-only">BETWEEN. </span>Feel closer,<br>even in silence.</h1>
+          <p>A wearable that turns your feelings into a soft light on someone else’s wrist.</p>
+          <div class="actions"><a class="btn" href="#design">Explore the design</a><a class="text-btn" href="#demo"><svg><use href="#play"/></svg>See it in motion</a></div>
+        </div>
+        <div class="hero-studio">
+          <product-viewer id="hero-view" label="BETWEEN emotional band"></product-viewer>
+          <div class="studio-note"><span class="crosshair" aria-hidden="true"></span> <span data-finish-name>Matte Black</span> <span class="note-divider"></span> Studio view</div>
+        </div>
+      </div>
+      <div class="control-rail wrap">
+        <div class="rail-group"><span class="rail-title">Light signal</span><emotion-picker compact></emotion-picker><span class="rail-emotion" data-emotion-name>Joy</span></div>
+        <div class="rail-group finish-rail"><span class="rail-title">Finish</span><finish-picker compact></finish-picker></div>
+        <div class="orbit-actions"><button class="orbit-hint" data-rotate="hero-view"><svg><use href="#orbit"/></svg><span>Drag to rotate</span></button><button class="motion-button" data-motion aria-pressed="false" aria-label="Pause automatic motion" title="Pause automatic motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></div>
+      </div>
+    </section>
+
+    <section class="overview wrap" id="overview">
+      <div class="eyebrow"><i class="rule"></i> THE CONCEPT</div>
+      <div><h2>A quieter way to<br>stay connected.</h2>
+      <p>Some moments are too small for a message. BETWEEN pairs subtle cues from your body with the feeling you choose to share. A little light on their wrist lets them know you’re there.</p></div>
+    </section>
+
+    <section class="design wrap" id="design">
+      <div class="section-head"><div class="eyebrow"><i class="rule"></i> INDUSTRIAL DESIGN</div><h2>One continuous form.</h2><p>A soft-touch band curves around the wrist. A satin frame brings the light flush with its surface.</p></div>
+      <div class="design-grid">
+        <figure class="macro surface"><div class="macro-img"><img src="assets/detail-black.webp" loading="lazy" alt="A close-up of the curved light diffuser and satin frame"></div><figcaption><span>Ambient diffuser</span><small>A single, softly lit line.</small></figcaption></figure>
+        <figure class="texture surface"><img src="assets/band-white.webp" loading="lazy" alt="White band showing the gently ribbed interior"><figcaption><span>Soft-touch silicone</span><small>Rounded edges and a textured inner face.</small></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="emotion-section" id="emotions"><div class="emotion-grid wrap">
+      <div><div class="eyebrow"><i class="rule"></i> EMOTION LIGHT SYSTEM</div><h2>Six feelings.<br>One quiet language.</h2><p>Choose a feeling to see its light.</p><emotion-picker></emotion-picker></div>
+      <div class="emotion-display"><div class="signal-detail" aria-hidden="true"><img src="assets/detail-black.webp" loading="lazy" alt=""><i></i></div>
+        <div class="signal-story" aria-live="polite"><span class="signal-swatch"></span><div><h3 data-emotion-name>Joy</h3><p data-meaning>A bright moment you want to share.</p></div></div>
+        <div class="signal-spec"><span data-color-name>Macaron Soft Pink</span><span data-hex>#FFC8D8</span></div>
+      </div>
+    </div></section>
+
+    <section class="sensing wrap" id="sensing">
+      <div class="sensor-art"><img src="assets/sensor.webp" loading="lazy" alt="Skin-facing optical windows and two magnetic charging contacts"><button class="hotspot optics" data-detail="Optical windows" aria-label="Inspect optical windows" aria-pressed="true">+</button><button class="hotspot contacts" data-detail="Charging contacts" aria-label="Inspect charging contacts" aria-pressed="false">+</button><div class="sensor-caption" aria-live="polite"><strong>Optical windows</strong><small>Set into a smooth, skin-facing island.</small></div></div>
+      <div class="sensor-copy"><div class="eyebrow"><i class="rule"></i> SENSING INTELLIGENCE</div><h2>Close to<br>the skin.</h2><p>The concept draws on changes in body signals to suggest an emotional check-in. You decide what the moment means.</p>
+        <ul class="signals"><li><svg viewBox="0 0 40 18"><path d="M0 10h10l3-5 4 11 5-15 3 9h15"/></svg>Heart rhythm trends</li><li><svg viewBox="0 0 40 18"><path d="M0 14q7 0 11-5t10 0 10-3 9-3"/></svg>Skin temperature &amp; conductance</li><li><svg viewBox="0 0 40 18"><path d="M0 12h8l3-5 3 5 4-9 3 9h6l4-5 3 5h6"/></svg>Activity &amp; rest patterns</li></ul>
+      </div>
+    </section>
+
+    <section class="together"><div class="wrap together-inner"><div class="duo" aria-hidden="true"><img src="assets/band-black.webp" alt="" loading="lazy"><img src="assets/band-white.webp" alt="" loading="lazy"></div><div><div class="eyebrow"><i class="rule"></i> DESIGNED FOR TWO</div><h2>A little presence,<br>across the distance.</h2><p>When you miss them, share a lavender glow. Their band breathes the same color for a moment. The exchange belongs to the two of you.</p></div></div></section>
+
+    <section class="editions wrap" id="editions"><div class="edition-copy"><div class="eyebrow"><i class="rule"></i> THE EDITIONS</div><h2>Find your finish.</h2><p>Two matte finishes carry the same soft light.</p><finish-picker></finish-picker><div class="edition-spec" aria-live="polite"><h3 data-edition>Black Edition</h3><p data-material>Charcoal silicone with a graphite satin frame.</p></div><div class="edition-tools"><button class="view-mode" data-angle="full" aria-pressed="true">Full view</button><button class="view-mode" data-angle="detail" aria-pressed="false">Close-up</button></div></div><div class="edition-art"><div class="edition-photo"><img data-edition-image src="assets/band-black.webp" alt="Black Edition full view" loading="lazy"><i aria-hidden="true"></i></div></div></section>
+
+    <section class="demo wrap" id="demo"><div class="section-head"><div class="eyebrow"><i class="rule"></i> PAIRED BAND DEMO</div><h2>Send a little light.</h2><p>Pick a feeling and preview the signal on a second band.</p></div>
+      <div class="demo-panel"><div class="demo-stage"><div class="demo-label"><span class="live-dot"></span>Your band</div><product-viewer id="demo-view" label="Your demo band"></product-viewer><div class="demo-orbit-actions"><button class="demo-rotate" data-rotate="demo-view"><svg><use href="#orbit"/></svg>Rotate band</button><button class="motion-button" data-motion aria-pressed="false" aria-label="Pause automatic motion" title="Pause automatic motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></div></div>
+      <div class="demo-controls"><emotion-picker></emotion-picker><button class="btn" id="send">Preview on partner’s band</button><div class="receiver" id="receiver"><div class="receiver-band" aria-hidden="true"><img src="assets/band-white.webp" loading="lazy" alt=""><i></i></div><div><strong>Partner’s band</strong><p role="status" id="receipt">Waiting for a signal</p></div></div></div></div>
+    </section>
+    <section class="closing"><div class="wrap"><svg class="closing-mark" aria-hidden="true"><use href="#mark"/></svg><h2>Connection doesn’t<br>always need words.</h2><a class="btn" href="#top">Explore BETWEEN</a></div></section>
+  </main>
+  <footer class="wrap"><a href="#top" class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>BETWEEN</a><span>Emotional Band · Product Concept</span></footer>
+</body></html>
