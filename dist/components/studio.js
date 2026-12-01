@@ -54,9 +54,24 @@ export async function createStudio(host, canvas) {
   scene.add(pivot);
   pivot.add(model);
   const span = box.getSize(new THREE.Vector3()).x * 1.16;
-  const emitter = [...materials.values()].find(mat => mat.name === 'Emitter');
-  if (emitter) emitter.toneMapped=false;
-  const targetColor = new THREE.Color();
+  const lights = [];
+  for (const [side,name] of [['self','Emitter'], ['partner','PartnerEmitter']]) {
+    const material = [...materials.values()].find(mat => mat.name === name);
+    if (material) {
+      material.toneMapped=false;
+      lights.push({side, material, color:new THREE.Color()});
+    }
+  }
+  let viewedDial;
+  function faceDial(side) {
+    const target = side === 'partner' ? Math.PI : 0;
+    // Take the shortest route from any freely dragged camera position.
+    const delta = target - smoothYaw;
+    yaw = smoothYaw + Math.atan2(Math.sin(delta), Math.cos(delta));
+    pitch = 0;
+    elapsed = 0;
+    lastInput = performance.now();
+  }
   const targets = new Map();
   let yaw=0, pitch=0, smoothYaw=0, smoothPitch=0, lastInput=0, elapsed=0;
   let frame=0, previous=0, visible=false, held=false;
@@ -82,10 +97,10 @@ export async function createStudio(host, canvas) {
     camera.lookAt(0,0,0);
     camera.rotateZ(-Math.PI/6);
     for (const [mat,color] of targets) mat.color.lerp(color,ease);
-    if (emitter) {
-      emitter.emissive.lerp(targetColor,ease);
-      emitter.color.copy(emitter.emissive).multiplyScalar(.08);
-      emitter.emissiveIntensity = still ? .87 : .83+.17*Math.sin(time*.00185);
+    for (const {material,color} of lights) {
+      material.emissive.lerp(color,ease);
+      material.color.copy(material.emissive).multiplyScalar(.08);
+      material.emissiveIntensity = still ? .87 : .83+.17*Math.sin(time*.00185);
     }
     renderer.render(scene,camera);
     if (!still) frame=requestAnimationFrame(draw);
@@ -114,15 +129,22 @@ export async function createStudio(host, canvas) {
   resize();
   document.addEventListener('studio-motion',requestDraw);
   return {
-    update({emotion,finish}, first=false) {
-      targetColor.set(emotion.color);
+    update({dial,signals,finish}, first=false) {
+      if (viewedDial !== dial) {
+        faceDial(dial);
+        viewedDial = dial;
+        if (first) smoothYaw=yaw;
+      }
+      for (const {side,material,color} of lights) {
+        color.set(signals[side].color);
+        if (first) material.emissive.copy(color);
+      }
       for (const [original, mat] of materials) {
         if (!whiteMaterials[mat.name]) continue;
         const color=finish.id==='white' ? new THREE.Color(...whiteMaterials[mat.name]) : original.color;
         targets.set(mat,color);
         if (first) mat.color.copy(color);
       }
-      if (first && emitter) emitter.color.copy(targetColor);
       requestDraw();
     },
     drag(dx,dy) {
@@ -131,7 +153,7 @@ export async function createStudio(host, canvas) {
       lastInput=performance.now();requestDraw();
     },
     hold(value) {held=value;lastInput=performance.now()},
-    reset() {yaw=0;pitch=0;elapsed=0;requestDraw()},
+    reset() {faceDial(viewedDial);requestDraw()},
     dispose() {
       seen.disconnect();resizeObserver.disconnect();cancelAnimationFrame(frame);
       document.removeEventListener('studio-motion',requestDraw);

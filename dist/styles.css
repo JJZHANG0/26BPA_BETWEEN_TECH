@@ -233,11 +233,28 @@ button:disabled{opacity:.66;cursor:wait}
   [compact] button.chip{width:clamp(26px,8vw,36px);min-height:40px}
   .control-rail .finish-rail{padding-left:10px;border-left:1px solid var(--hair)}
   .rail-emotion{display:inline!important;font-size:.75rem}
-  .control-rail .rail-group:first-child{position:relative}
-  .rail-emotion{position:absolute;left:70px;top:0}
+  .control-rail .signal-rail{position:relative}
+  .rail-emotion{position:absolute;left:40px;top:0}
   .actions{gap:18px}
 }
 .edition-photo{position:relative}
 .edition-photo img{display:block;width:100%}
 .edition-photo i{position:absolute;inset:0;background:var(--light);mask:url(assets/light-mask.webp) center/100% 100% no-repeat;-webkit-mask:url(assets/light-mask.webp) center/100% 100% no-repeat}
 .edition-photo.detail i{mask-image:url(assets/detail-mask.webp);-webkit-mask-image:url(assets/detail-mask.webp)}
+
+dial-picker{display:inline-flex;gap:3px;align-items:center;border:1px solid var(--hair);border-radius:30px;padding:3px;width:fit-content;background:#eeede9}
+dial-picker button{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:40px;padding:0 14px;border-radius:24px;font-size:.85rem}
+dial-picker button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0002}
+dial-picker i{width:10px;height:10px;border-radius:50%;background:var(--dial-color);box-shadow:inset 0 0 0 1px #0002}
+.emotion-grid dial-picker{margin-bottom:14px}
+.control-rail{column-gap:clamp(12px,2vw,30px)}
+.receiver-band i,html[data-dial=partner] .product-photo i,html[data-dial=partner] .edition-photo i{mask-image:url(assets/partner-light-mask.webp);-webkit-mask-image:url(assets/partner-light-mask.webp)}
+html[data-dial=partner] .signal-detail i,html[data-dial=partner] .edition-photo.detail i{mask-image:url(assets/partner-detail-mask.webp);-webkit-mask-image:url(assets/partner-detail-mask.webp)}
+@media(min-width:761px) and (max-width:1100px){
+  .control-rail{flex-wrap:wrap;gap:0 18px;padding-block:12px}
+  .control-rail .rail-emotion{display:none}
+}
+@media(max-width:760px){
+  .control-rail>dial-picker{grid-column:1/-1;margin-bottom:9px}
+}
+.hero-studio:has(product-viewer.unavailable) .studio-note{display:none}

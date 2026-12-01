@@ -1,4 +1,4 @@
-import {state, changes, photo} from '../lib/product.js';
+import {state, changes, photo, activeSignal, dials} from '../lib/product.js';
 
 class ProductViewer extends HTMLElement {
   connectedCallback() {
@@ -49,7 +49,7 @@ class ProductViewer extends HTMLElement {
   }
   update=() => {
     this.image.src=photo('band');
-    this.image.alt=state.finish.edition+' with a '+state.emotion.shade.toLowerCase()+' light';
+    this.image.alt=state.finish.edition+' · '+dials[state.dial]+' · '+activeSignal().shade;
     this.studio?.update(state);
   };
   async activate() {
@@ -68,6 +68,7 @@ class ProductViewer extends HTMLElement {
   }
   fallback() {
     this.unavailable=true;
+    this.classList.add('unavailable');
     this.studio?.dispose();
     this.studio=null;
     this.classList.remove('live');

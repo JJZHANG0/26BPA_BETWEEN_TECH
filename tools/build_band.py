@@ -14,6 +14,7 @@ S = bpy.context.scene
 PI = math.pi
 A, B = 1.73, 1.31
 FRONT = -PI / 2
+BACK = FRONT + PI
 
 def material(name, color, rough, metal=0):
     m = bpy.data.materials.new(name)
@@ -31,10 +32,15 @@ glass = material("OpticalGlass", (.009,.016,.02), .16, .45)
 groove = material("Gasket", (.007,.008,.009), .34)
 etch = material("Etching", (.32,.33,.34), .4, .5)
 contact = material("Contact", (.54,.43,.27), .28, .78)
-led = material("Emitter", (1,.578,.687), .27)
-emission = led.node_tree.nodes.get("Principled BSDF")
-emission.inputs["Emission Color"].default_value = (1,.50,.63,1)
-emission.inputs["Emission Strength"].default_value = .85
+def diffuser(name, color):
+    mat = material(name, color, .27)
+    shader = mat.node_tree.nodes.get("Principled BSDF")
+    shader.inputs["Emission Color"].default_value = (*color, 1)
+    shader.inputs["Emission Strength"].default_value = .85
+    return mat
+
+led = diffuser("Emitter", (1,.578,.687))
+partner_led = diffuser("PartnerEmitter", (.761,.665,.939))
 ribmat = material("InnerTexture", (.034,.036,.039), .5)
 
 def mesh(name, verts, faces, mat):
@@ -53,7 +59,7 @@ def xyz(t, depth, z):
     return (A*math.cos(t) + n.x*depth, B*math.sin(t) + n.y*depth, z)
 
 def fullness(t):
-    return max(0,-math.sin(t))**5
+    return abs(math.sin(t))**5
 
 def thick(t):
     return .092 + .077 * fullness(t)
@@ -97,30 +103,35 @@ def patch(name, t0, z0, width, height, depth, rise, mat, inside=False, exponent=
     faces.append(tuple(range((len(rings)-1)*n,len(rings)*n))[::(-1 if inside else 1)])
     return mesh(name,verts,faces,mat)
 
+def make_dial(t0, owner, light, legend):
+    patch(owner+" isolation seam",t0,0,2.32,.62,-.019,.03,groove,exponent=.57)
+    patch(owner+" satin frame",t0,0,2.30,.603,.003,.038,rim,exponent=.57)
+    patch(owner+" ceramic face",t0,0,2.255,.558,.032,.026,pod,exponent=.56)
+    patch(owner+" diffuser recess",t0,.056,1.68,.095,.056,.006,groove)
+    patch(owner+" light",t0,.056,1.62,.062,.062,.008,light)
+    # Individual glyphs follow the face curvature at both ends of the oval.
+    for i, char in enumerate(legend):
+        if char == " ":
+            continue
+        t = t0 + (i-(len(legend)-1)/2)*.066/A
+        curve = bpy.data.curves.new("Dial engraving", "FONT")
+        curve.body = char
+        curve.size = .066
+        curve.align_x = "CENTER"
+        curve.align_y = "CENTER"
+        obj = bpy.data.objects.new(f"{owner} engraving {i}",curve)
+        S.collection.objects.link(obj)
+        obj.location = xyz(t,thick(t)+.061,-.11)
+        obj.rotation_euler = (PI/2,0,t-FRONT)
+        curve.materials.append(etch)
+        bpy.context.view_layer.objects.active=obj
+        obj.select_set(True)
+        bpy.ops.object.convert(target="MESH")
+        bpy.ops.object.select_all(action="DESELECT")
+
 make_strap()
-patch("Isolation seam",FRONT,0,2.32,.62,-.019,.03,groove,exponent=.57)
-patch("Satin frame",FRONT,0,2.30,.603,.003,.038,rim,exponent=.57)
-patch("Ceramic face",FRONT,0,2.255,.558,.032,.026,pod,exponent=.56)
-patch("Diffuser recess",FRONT,.056,1.68,.095,.056,.006,groove)
-patch("Ambient diffuser",FRONT,.056,1.62,.062,.062,.008,led)
-# Each engraved glyph follows the local tangent of the enclosure.
-letters = "BETWEEN"
-for i, char in enumerate(letters):
-    t = FRONT + (i-3)*.074/A
-    curve = bpy.data.curves.new("Mark", "FONT")
-    curve.body = char
-    curve.size = .069
-    curve.align_x = "CENTER"
-    curve.align_y = "CENTER"
-    obj = bpy.data.objects.new("Wordmark " + str(i),curve)
-    S.collection.objects.link(obj)
-    obj.location = xyz(t,thick(t)+.060,-.11)
-    obj.rotation_euler = (PI/2,0,t-FRONT)
-    curve.materials.append(etch)
-    bpy.context.view_layer.objects.active=obj
-    obj.select_set(True)
-    bpy.ops.object.convert(target="MESH")
-    bpy.ops.object.select_all(action="DESELECT")
+make_dial(FRONT, "Self", led, "BETWEEN / ME")
+make_dial(BACK, "Partner", partner_led, "BETWEEN / YOU")
 
 # The optical module sits directly behind the electronics on the skin-contact face.
 patch("Sensor cradle",FRONT,0,1.43,.51,-.007,.052,pod,True)
@@ -147,10 +158,10 @@ for i in range(96):
                 m = i*120+(row-1)*8+(j+1)%8
                 faces.append((k,k+8,m+8,m))
 mesh("Interior comfort ribs",verts,faces,ribmat)
-# Low-profile clasp seam and release button on the reverse.
-patch("Clasp boundary",PI/2,0,.81,.505,-.014,.020,groove)
-patch("Clasp cover",PI/2,0,.79,.48,.004,.014,strap)
-patch("Release inset",PI/2,0,.26,.083,.018,.007,pod)
+# Low-profile clasp seam and release button on the narrow side, clear of both dials.
+patch("Clasp boundary",0,0,.81,.505,-.014,.020,groove)
+patch("Clasp cover",0,0,.79,.48,.004,.014,strap)
+patch("Release inset",0,0,.26,.083,.018,.007,pod)
 
 # Real-world glTF scale: one modeling unit represents 20 mm.
 assembly = bpy.data.objects.new("BETWEEN Emotional Band", None)
@@ -222,18 +233,25 @@ def finish(white):
     for m,c in [(strap,(.73,.715,.685) if white else (.025,.026,.029)),(pod,(.55,.54,.52) if white else (.025,.027,.031)),(rim,(.63,.61,.58) if white else (.104,.109,.117)),(ribmat,(.63,.62,.60) if white else (.034,.036,.039)),(etch,(.22,.22,.22) if white else (.32,.33,.34))]:
         m.node_tree.nodes.get("Principled BSDF").inputs["Base Color"].default_value=(*c,1)
 
+def dial_shots(suffix, partner=False, mask=False):
+    sign = -1 if partner else 1
+    prefix = "partner-" if partner else ""
+    main = "light-mask" if mask else "band-" + suffix
+    detail = "detail-mask" if mask else "detail-" + suffix
+    shot(prefix+main,(sign*2.35,-sign*5.8,4.25),(0,0,0),4.03,-30,1250,1020)
+    shot(prefix+detail,(sign*1.9,-sign*5,2.25),(0,-sign*1.22,0),2.8,-18,1040,660)
+
 for white in [False,True]:
     finish(white)
-    suffix="white" if white else "black"
-    shot("band-"+suffix,(2.35,-5.8,4.25),(0,0,0),4.03,-30,1250,1020)
-    shot("detail-"+suffix,(1.9,-5,2.25),(0,-1.22,0),2.8,-18,1040,660)
+    for partner in [False,True]:
+        dial_shots("white" if white else "black", partner)
 finish(False)
 shot("sensor",(1.25,4.4,5.6),(0,-1.02,0),2.90,15,1000,720)
 
-# Transparent diffuser layers keep the color preview available without WebGL.
-for obj in S.objects:
-    if obj.type == "MESH":
-        obj.hide_render = obj.data.materials[0] != led
+# Each fallback viewpoint sees exactly one outward-facing diffuser.
 S.cycles.samples=4
-shot("light-mask",(2.35,-5.8,4.25),(0,0,0),4.03,-30,1250,1020)
-shot("detail-mask",(1.9,-5,2.25),(0,-1.22,0),2.8,-18,1040,660)
+for partner, light in [(False, led), (True, partner_led)]:
+    for obj in S.objects:
+        if obj.type == "MESH":
+            obj.hide_render = obj.data.materials[0] != light
+    dial_shots("", partner, mask=True)

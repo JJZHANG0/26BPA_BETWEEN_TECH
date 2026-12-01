@@ -12,11 +12,25 @@ export const finishes = [
   {id:'black', name:'Matte Black', edition:'Black Edition', color:'#30312f', material:'Charcoal silicone with a graphite satin frame.'},
   {id:'white', name:'Matte White', edition:'White Edition', color:'#ebe9e4', material:'Chalk-white silicone with a pearl satin frame.'},
 ];
-export const state = {emotion:emotions[0], finish:finishes[0]};
+export const dials = { self:'Your dial', partner:'Partner’s dial' };
+export const state = {
+  dial:'self',
+  signals:{self:emotions[0], partner:emotions[4]},
+  finish:finishes[0]
+};
+export const activeSignal = () => state.signals[state.dial];
 export const changes = new EventTarget();
 export function select(key, value) {
   if (state[key] === value) return;
   state[key] = value;
   changes.dispatchEvent(new Event('change'));
 }
-export const photo = (view, finish=state.finish) => 'assets/'+view+'-'+finish.id+'.webp';
+export function setSignal(emotion) {
+  if (activeSignal() === emotion) return;
+  state.signals[state.dial] = emotion;
+  changes.dispatchEvent(new Event('change'));
+}
+export function photo(view, finish=state.finish, dial=state.dial) {
+  const side = dial === 'partner' ? 'partner-' : '';
+  return 'assets/'+side+view+'-'+finish.id+'.webp';
+}

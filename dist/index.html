@@ -33,7 +33,7 @@
         <div class="hero-copy">
           <div class="eyebrow"><i class="signal-mark" aria-hidden="true"></i> BETWEEN EMOTIONAL BAND</div>
           <h1 id="hero-title"><span class="sr-only">BETWEEN. </span>Feel closer,<br>even in silence.</h1>
-          <p>A wearable that turns your feelings into a soft light on someone else’s wrist.</p>
+          <p>Two dials on one band. One glows with your feeling. Turn your wrist to see theirs.</p>
           <div class="actions"><a class="btn" href="#design">Explore the design</a><a class="text-btn" href="#demo"><svg><use href="#play"/></svg>See it in motion</a></div>
         </div>
         <div class="hero-studio">
@@ -42,7 +42,8 @@
         </div>
       </div>
       <div class="control-rail wrap">
-        <div class="rail-group"><span class="rail-title">Light signal</span><emotion-picker compact></emotion-picker><span class="rail-emotion" data-emotion-name>Joy</span></div>
+        <dial-picker></dial-picker>
+        <div class="rail-group signal-rail"><span class="rail-title">Color</span><emotion-picker compact></emotion-picker><span class="rail-emotion" data-emotion-name>Joy</span></div>
         <div class="rail-group finish-rail"><span class="rail-title">Finish</span><finish-picker compact></finish-picker></div>
         <div class="orbit-actions"><button class="orbit-hint" data-rotate="hero-view"><svg><use href="#orbit"/></svg><span>Drag to rotate</span></button><button class="motion-button" data-motion aria-pressed="false" aria-label="Pause automatic motion" title="Pause automatic motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></div>
       </div>
@@ -55,15 +56,15 @@
     </section>
 
     <section class="design wrap" id="design">
-      <div class="section-head"><div class="eyebrow"><i class="rule"></i> INDUSTRIAL DESIGN</div><h2>One continuous form.</h2><p>A soft-touch band curves around the wrist. A satin frame brings the light flush with its surface.</p></div>
+      <div class="section-head"><div class="eyebrow"><i class="rule"></i> INDUSTRIAL DESIGN</div><h2>One continuous form.</h2><p>A soft-touch band curves around the wrist. Two flush-set dials sit opposite each other, each with its own diffuser and satin frame.</p></div>
       <div class="design-grid">
-        <figure class="macro surface"><div class="macro-img"><img src="assets/detail-black.webp" loading="lazy" alt="A close-up of the curved light diffuser and satin frame"></div><figcaption><span>Ambient diffuser</span><small>A single, softly lit line.</small></figcaption></figure>
-        <figure class="texture surface"><img src="assets/band-white.webp" loading="lazy" alt="White band showing the gently ribbed interior"><figcaption><span>Soft-touch silicone</span><small>Rounded edges and a textured inner face.</small></figcaption></figure>
+        <figure class="macro surface"><div class="macro-img"><img src="assets/detail-black.webp" loading="lazy" alt="A close-up of the curved light diffuser and satin frame"></div><figcaption><span>Your dial · ME</span><small>A soft line of light carries your color.</small></figcaption></figure>
+        <figure class="texture surface"><img src="assets/partner-band-black.webp" loading="lazy" alt="The same black band turned around to show the lavender partner dial"><figcaption><span>Partner’s dial · YOU</span><small>The opposite face holds the color they share.</small></figcaption></figure>
       </div>
     </section>
 
     <section class="emotion-section" id="emotions"><div class="emotion-grid wrap">
-      <div><div class="eyebrow"><i class="rule"></i> EMOTION LIGHT SYSTEM</div><h2>Six feelings.<br>One quiet language.</h2><p>Choose a feeling to see its light.</p><emotion-picker></emotion-picker></div>
+      <div><div class="eyebrow"><i class="rule"></i> EMOTION LIGHT SYSTEM</div><h2>Six feelings.<br>One quiet language.</h2><p>Choose a dial, then a feeling. Each side keeps its own color.</p><dial-picker></dial-picker><emotion-picker></emotion-picker></div>
       <div class="emotion-display"><div class="signal-detail" aria-hidden="true"><img src="assets/detail-black.webp" loading="lazy" alt=""><i></i></div>
         <div class="signal-story" aria-live="polite"><span class="signal-swatch"></span><div><h3 data-emotion-name>Joy</h3><p data-meaning>A bright moment you want to share.</p></div></div>
         <div class="signal-spec"><span data-color-name>Macaron Soft Pink</span><span data-hex>#FFC8D8</span></div>
@@ -77,13 +78,13 @@
       </div>
     </section>
 
-    <section class="together"><div class="wrap together-inner"><div class="duo" aria-hidden="true"><img src="assets/band-black.webp" alt="" loading="lazy"><img src="assets/band-white.webp" alt="" loading="lazy"></div><div><div class="eyebrow"><i class="rule"></i> DESIGNED FOR TWO</div><h2>A little presence,<br>across the distance.</h2><p>When you miss them, share a lavender glow. Their band breathes the same color for a moment. The exchange belongs to the two of you.</p></div></div></section>
+    <section class="together"><div class="wrap together-inner"><div class="duo" aria-hidden="true"><img src="assets/band-black.webp" alt="" loading="lazy"><img src="assets/partner-band-white.webp" alt="" loading="lazy"></div><div><div class="eyebrow"><i class="rule"></i> DESIGNED FOR TWO</div><h2>A little presence,<br>across the distance.</h2><p>When you miss them, send a lavender glow to the YOU dial on their wrist. Their own feeling stays on the other side.</p></div></div></section>
 
     <section class="editions wrap" id="editions"><div class="edition-copy"><div class="eyebrow"><i class="rule"></i> THE EDITIONS</div><h2>Find your finish.</h2><p>Two matte finishes carry the same soft light.</p><finish-picker></finish-picker><div class="edition-spec" aria-live="polite"><h3 data-edition>Black Edition</h3><p data-material>Charcoal silicone with a graphite satin frame.</p></div><div class="edition-tools"><button class="view-mode" data-angle="full" aria-pressed="true">Full view</button><button class="view-mode" data-angle="detail" aria-pressed="false">Close-up</button></div></div><div class="edition-art"><div class="edition-photo"><img data-edition-image src="assets/band-black.webp" alt="Black Edition full view" loading="lazy"><i aria-hidden="true"></i></div></div></section>
 
-    <section class="demo wrap" id="demo"><div class="section-head"><div class="eyebrow"><i class="rule"></i> PAIRED BAND DEMO</div><h2>Send a little light.</h2><p>Pick a feeling and preview the signal on a second band.</p></div>
-      <div class="demo-panel"><div class="demo-stage"><div class="demo-label"><span class="live-dot"></span>Your band</div><product-viewer id="demo-view" label="Your demo band"></product-viewer><div class="demo-orbit-actions"><button class="demo-rotate" data-rotate="demo-view"><svg><use href="#orbit"/></svg>Rotate band</button><button class="motion-button" data-motion aria-pressed="false" aria-label="Pause automatic motion" title="Pause automatic motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></div></div>
-      <div class="demo-controls"><emotion-picker></emotion-picker><button class="btn" id="send">Preview on partner’s band</button><div class="receiver" id="receiver"><div class="receiver-band" aria-hidden="true"><img src="assets/band-white.webp" loading="lazy" alt=""><i></i></div><div><strong>Partner’s band</strong><p role="status" id="receipt">Waiting for a signal</p></div></div></div></div>
+    <section class="demo wrap" id="demo"><div class="section-head"><div class="eyebrow"><i class="rule"></i> PAIRED BAND DEMO</div><h2>Send a little light.</h2><p>Try a feeling on each side of your band. Send your color to the YOU dial on your partner’s band.</p></div>
+      <div class="demo-panel"><div class="demo-stage"><div class="demo-label"><span class="live-dot"></span>Your band <span aria-hidden="true">/</span> <span data-dial-name>Your dial</span></div><product-viewer id="demo-view" label="Your demo band"></product-viewer><div class="demo-orbit-actions"><button class="demo-rotate" data-rotate="demo-view"><svg><use href="#orbit"/></svg>Rotate band</button><button class="motion-button" data-motion aria-pressed="false" aria-label="Pause automatic motion" title="Pause automatic motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></div></div>
+      <div class="demo-controls"><dial-picker></dial-picker><emotion-picker></emotion-picker><button class="btn" id="send">Send my Joy light</button><div class="receiver" id="receiver"><div class="receiver-band" aria-hidden="true"><img src="assets/partner-band-white.webp" loading="lazy" alt=""><i></i></div><div><strong>Their band · YOU dial</strong><p role="status" id="receipt">Waiting for a signal</p></div></div></div></div>
     </section>
     <section class="closing"><div class="wrap"><svg class="closing-mark" aria-hidden="true"><use href="#mark"/></svg><h2>Connection doesn’t<br>always need words.</h2><a class="btn" href="#top">Explore BETWEEN</a></div></section>
   </main>

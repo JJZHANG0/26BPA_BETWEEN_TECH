@@ -1,6 +1,6 @@
 import './components/pickers.js';
 import './components/product-viewer.js';
-import {state,changes,photo} from './lib/product.js';
+import {state,changes,photo,activeSignal,dials} from './lib/product.js';
 
 const all = selector => [...document.querySelectorAll(selector)];
 const text = (selector,value) => all(selector).forEach(node => {node.textContent=value});
@@ -9,16 +9,19 @@ function updateEdition() {
   const image=document.querySelector('[data-edition-image]');
   image.src=photo(angle==='full' ? 'band' : 'detail');
   image.parentElement.classList.toggle('detail',angle==='detail');
-  image.alt=state.finish.edition+(angle==='full' ? ' full view' : ' diffuser and frame close-up');
+  image.alt=state.finish.edition+' · '+dials[state.dial]+(angle==='full' ? ' full view' : ' close-up');
 }
 function updatePage() {
-  const {emotion,finish}=state;
+  const {finish}=state;
+  const emotion=activeSignal();
+  document.documentElement.dataset.dial=state.dial;
   document.documentElement.style.setProperty('--light',emotion.color);
   for (const [key,value] of Object.entries({
-    'emotion-name':emotion.name,'color-name':emotion.shade,hex:emotion.color,
+    'dial-name':dials[state.dial],'emotion-name':emotion.name,'color-name':emotion.shade,hex:emotion.color,
     meaning:emotion.meaning,'finish-name':finish.name,edition:finish.edition,material:finish.material
   })) text('[data-'+key+']',value);
   document.querySelector('.signal-detail img').src=photo('detail');
+  text('#send','Send my '+state.signals.self.name+' light');
   updateEdition();
 }
 changes.addEventListener('change',updatePage);
@@ -50,7 +53,7 @@ for (const button of all('.hotspot')) {
 const send=document.querySelector('#send');
 let deliveryTimer;
 send.addEventListener('click',() => {
-  const signal=state.emotion;
+  const signal=state.signals.self;
   clearTimeout(deliveryTimer);
   const receiver=document.getElementById('receiver');
   receiver.classList.remove('received');
